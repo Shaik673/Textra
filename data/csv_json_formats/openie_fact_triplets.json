@@ -1,0 +1,65 @@
+[
+  {
+    "id": "OIE_001",
+    "sentence": "The National Technical Research Organisation deployed advanced artificial intelligence platforms in 2026.",
+    "subject": "The National Technical Research Organisation",
+    "relation": "deployed",
+    "object": "advanced artificial intelligence platforms",
+    "temporal_modifier": "in 2026",
+    "confidence": 0.98
+  },
+  {
+    "id": "OIE_002",
+    "sentence": "Dr. Vikram Sharma leads the Cognitive Systems Directorate at NTRO.",
+    "subject": "Dr. Vikram Sharma",
+    "relation": "leads",
+    "object": "the Cognitive Systems Directorate",
+    "location_modifier": "at NTRO",
+    "confidence": 0.96
+  },
+  {
+    "id": "OIE_003",
+    "sentence": "Textra converts unstructured multi-source intelligence reports into structured actionable summaries.",
+    "subject": "Textra",
+    "relation": "converts",
+    "object": "unstructured multi-source intelligence reports into structured actionable summaries",
+    "temporal_modifier": "",
+    "confidence": 0.95
+  },
+  {
+    "id": "OIE_004",
+    "sentence": "Surveillance analysts observed a sixty percent reduction in document triage turnaround latency.",
+    "subject": "Surveillance analysts",
+    "relation": "observed",
+    "object": "a sixty percent reduction in document triage turnaround latency",
+    "temporal_modifier": "",
+    "confidence": 0.94
+  },
+  {
+    "id": "OIE_005",
+    "sentence": "Universal dependency trees anchor generative summaries to prevent hallucinated entity relations.",
+    "subject": "Universal dependency trees",
+    "relation": "anchor",
+    "object": "generative summaries",
+    "purpose_modifier": "to prevent hallucinated entity relations",
+    "confidence": 0.97
+  },
+  {
+    "id": "OIE_006",
+    "sentence": "The neural pipeline extracts syntactic head words and dependency arcs from radar telemetry transcripts.",
+    "subject": "The neural pipeline",
+    "relation": "extracts",
+    "object": "syntactic head words and dependency arcs",
+    "source_modifier": "from radar telemetry transcripts",
+    "confidence": 0.93
+  },
+  {
+    "id": "OIE_007",
+    "sentence": "Indian defense modernization initiatives prioritize automated content transformation across intelligence bureaus.",
+    "subject": "Indian defense modernization initiatives",
+    "relation": "prioritize",
+    "object": "automated content transformation",
+    "scope_modifier": "across intelligence bureaus",
+    "confidence": 0.95
+  }
+]

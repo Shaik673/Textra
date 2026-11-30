@@ -1,100 +1,77 @@
 # Textra NLP Studio — Datasets & Benchmark Directory
 
-This guide details the evaluation and benchmark datasets curated for **Textra**, mapped both to the **Smart India Hackathon Problem Statement (SIH260154 — Gen AI Platform for Automated Content Transformation / NTRO)** and to the **9 Core Neural Linguistic Capabilities** built into the workbench.
+This guide details the evaluation and benchmark datasets curated for **Textra**, available in **CSV**, **JSON**, and raw benchmark formats, mapped both to the **Smart India Hackathon Problem Statement (SIH260154 — Gen AI Platform for Automated Content Transformation / NTRO)** and to the **9 Core Neural Linguistic Capabilities** built into the workbench.
 
 ---
 
-## 1. Generative AI & Content Transformation Datasets
-*(Mapped to SIH260154: Strategic Synthesis, Multi-Domain Defense Reports, Automated Summarization)*
+## 1. Ready-to-Use Local CSV & JSON Datasets
+All files are saved locally in [`data/csv_json_formats/`](./csv_json_formats/):
 
-| Dataset | Domain & Description | Format / Size | Hugging Face / Download Link |
+| Dataset (CSV & JSON) | Format | Size / Rows | Primary Columns / Schema |
 | :--- | :--- | :--- | :--- |
-| **GovReport** | Long-form technical, defense, and policy reports from the U.S. GAO and CRS paired with expert executive summaries. Ideal for NTRO-style report synthesis. | Text / JSON (19k documents) | [ccdv/govreport-summarization](https://huggingface.co/datasets/ccdv/govreport-summarization) |
-| **BillSum** | Dense legislative and regulatory texts paired with human-written executive briefings. | Text / JSON (23k bills) | [billsum](https://huggingface.co/datasets/billsum) |
-| **Multi-News** | Multi-source document synthesis from 2–10 related articles into coherent structured summaries. | Multi-Document Text (56k pairs) | [multi_news](https://huggingface.co/datasets/multi_news) |
-| **CNN / DailyMail** | Standard gold-standard benchmark for news and narrative abstractive summarization. | Stories & Highlights (311k articles) | [cnn_dailymail](https://huggingface.co/datasets/cnn_dailymail) |
-| **ArXiv & PubMed** | Long academic research papers with structured sections, methodology, and abstracts. | Academic Text (330k papers) | [ccdv/arxiv-summarization](https://huggingface.co/datasets/ccdv/arxiv-summarization) |
-| **QMSum** | Query-based multi-domain meeting transcripts and briefings. | Dialogue / Transcripts (1.8k meetings) | [psun/qmsum](https://huggingface.co/datasets/psun/qmsum) |
+| [`summarization_and_transformation.csv`](./csv_json_formats/summarization_and_transformation.csv)<br>[`summarization_and_transformation.json`](./csv_json_formats/summarization_and_transformation.json) | **CSV / JSON** | 5 long-form technical reports | `id`, `domain`, `title`, `document_text`, `executive_summary`, `key_takeaways`, `word_count` |
+| [`named_entity_recognition.csv`](./csv_json_formats/named_entity_recognition.csv)<br>[`named_entity_recognition.json`](./csv_json_formats/named_entity_recognition.json) | **CSV / JSON** | 500 gold annotated sentences | `sentence_id`, `sentence`, `entity_count`, `entities_json`, `persons`, `organizations`, `locations`, `token_count` |
+| [`sentiment_analysis.csv`](./csv_json_formats/sentiment_analysis.csv)<br>[`sentiment_analysis.json`](./csv_json_formats/sentiment_analysis.json) | **CSV / JSON** | 500 benchmark sentences | `id`, `sentence`, `sentiment_label` (`Positive`/`Negative`), `label_code` (`1`/`0`) |
+| [`universal_dependencies_pos.csv`](./csv_json_formats/universal_dependencies_pos.csv)<br>[`universal_dependencies_pos.json`](./csv_json_formats/universal_dependencies_pos.json) | **CSV / JSON** | 2,202 token relations across 100 sentences | `sentence_id`, `token_id`, `word`, `lemma`, `universal_pos`, `penn_pos`, `head_token_id`, `dependency_relation` |
+| [`openie_fact_triplets.csv`](./csv_json_formats/openie_fact_triplets.csv)<br>[`openie_fact_triplets.json`](./csv_json_formats/openie_fact_triplets.json) | **CSV / JSON** | Relational facts | `id`, `sentence`, `subject`, `relation`, `object`, `modifier`, `confidence` |
 
 ---
 
-## 2. Linguistic NLP Benchmarks (Textra's 9 Engine Modules)
+## 2. Direct Download Links for External CSV & JSON Datasets
 
-### A. Named Entity Recognition (NER)
-- **CoNLL-2003 (Gold Benchmark)**: Standard 4-class entity tagging (`PERSON`, `ORG`, `LOC`, `MISC`).
-  - *Download*: Already downloaded to `data/benchmarks/conll2003_test.txt`
-  - *Hugging Face*: [conll2003](https://huggingface.co/datasets/conll2003)
-- **OntoNotes 5.0 (CoNLL-2012)**: 18-class entity types matching Stanza’s deep learning pipeline.
-  - *Hugging Face*: [tner/ontonotes5](https://huggingface.co/datasets/tner/ontonotes5)
-- **Few-NERD**: Fine-grained dataset with 66 entity subtypes across 8 supercategories.
-  - *Hugging Face*: [DFKI-SLT/few-nerd](https://huggingface.co/datasets/DFKI-SLT/few-nerd)
+### A. Summarization & Content Transformation (Kaggle & Hugging Face)
+1. **News Summary Dataset (CSV)** — 98,000 articles with human summaries:
+   - Direct Kaggle Link: [https://www.kaggle.com/datasets/sunnysai123456/news-summary](https://www.kaggle.com/datasets/sunnysai123456/news-summary)
+   - Columns: `author`, `date`, `headlines`, `read_more`, `text`, `ctext` (complete raw text).
+2. **BBC News Articles and Summaries (CSV)** — 2,225 multi-category articles and gold summaries:
+   - Direct Kaggle Link: [https://www.kaggle.com/datasets/pariza/bbc-news-summary](https://www.kaggle.com/datasets/pariza/bbc-news-summary)
+   - Categories: `business`, `entertainment`, `politics`, `sport`, `tech`.
+3. **BillSum (JSON)** — 23,000 legislative bills with executive summaries:
+   - Direct Hugging Face Link: [https://huggingface.co/datasets/billsum](https://huggingface.co/datasets/billsum)
+4. **GovReport (JSON)** — 19,000 long-form defense and GAO intelligence reports:
+   - Direct Hugging Face Link: [https://huggingface.co/datasets/ccdv/govreport-summarization](https://huggingface.co/datasets/ccdv/govreport-summarization)
+5. **Multi-News (JSON / Text)** — Multi-source cross-document synthesis:
+   - Direct Hugging Face Link: [https://huggingface.co/datasets/multi_news](https://huggingface.co/datasets/multi_news)
 
-### B. Universal Dependencies & POS Tagging
-- **Universal Dependencies English-EWT**: Gold standard universal dependency treebank (POS, lemmas, grammatical relations).
-  - *Download*: Already downloaded to `data/benchmarks/en_ewt-ud-test.conllu`
-  - *Repository*: [UD_English-EWT GitHub](https://github.com/UniversalDependencies/UD_English-EWT)
-- **UD English-GUM (Georgetown Multilayer Corpus)**: Covers spoken, academic, news, and interview registers with full dependency and constituency parses.
-  - *Repository*: [UD_English-GUM GitHub](https://github.com/UniversalDependencies/UD_English-GUM)
+### B. Named Entity Recognition (NER)
+1. **CoNLL-2003 NER (CSV & JSON)**:
+   - Kaggle CSV: [https://www.kaggle.com/datasets/alaakhaled/conll003-englishversion](https://www.kaggle.com/datasets/alaakhaled/conll003-englishversion)
+   - Hugging Face: [https://huggingface.co/datasets/conll2003](https://huggingface.co/datasets/conll2003)
+2. **Entity Annotations Corpus (GMB) (CSV)** — 47,000 sentences with 1.3 million tokens:
+   - Direct Kaggle Link: [https://www.kaggle.com/datasets/namanj27/ner-dataset](https://www.kaggle.com/datasets/namanj27/ner-dataset)
+   - Columns: `Sentence #`, `Word`, `POS`, `Tag` (GEO, ORG, PER, GPE, TIM, ART, NAT).
 
-### C. Constituency Parsing
-- **Penn Treebank (PTB WSJ Section 23)**: Classical benchmark for hierarchical phrase structure trees.
-  - *Official Reference*: [LDC Catalog LDC99T42](https://catalog.ldc.upenn.edu/LDC99T42)
-  - *Open Alternative*: [UD English-GUM Constituency](https://github.com/UniversalDependencies/UD_English-GUM)
+### C. Sentiment Analysis
+1. **IMDB 50K Movie Reviews (CSV)**:
+   - Direct Kaggle Link: [https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews)
+   - Columns: `review`, `sentiment` (`positive` / `negative`).
+2. **Stanford Sentiment Treebank (SST-2) (CSV / TSV)**:
+   - Hugging Face: [https://huggingface.co/datasets/stanfordnlp/sst2](https://huggingface.co/datasets/stanfordnlp/sst2)
 
-### D. Sentiment Analysis
-- **Stanford Sentiment Treebank (SST-2 / SST-5)**: Fine-grained recursive treebank sentiment dataset.
-  - *Download*: Already downloaded to `data/benchmarks/sst2_test.tsv`
-  - *Hugging Face*: [stanfordnlp/sst2](https://huggingface.co/datasets/stanfordnlp/sst2)
-  - *Stanford NLP Lab*: [SST Project Page](https://nlp.stanford.edu/sentiment/treebank.html)
-
-### E. Coreference Resolution
-- **CoNLL-2012 Shared Task (OntoNotes Coreference)**: Standard benchmark for pronoun and cross-mention clustering.
-  - *Official Site*: [CoNLL-2012 Shared Task](https://conll.cemantix.org/2012/data.html)
-- **GAP (Gender-Balanced Coreference)**: Pronoun resolution corpus designed by Google Research.
-  - *Hugging Face*: [google-research-datasets/gap](https://huggingface.co/datasets/google-research-datasets/gap)
-- **PreCo**: Large-scale dataset for coreference resolution with 38k documents.
-  - *Official Site*: [PreCo Corpus](https://preschool-lab.github.io/PreCo.html)
-
-### F. Open Information Extraction (Open IE)
-- **CaRB (Crowdsourced Open IE Benchmark)**: Evaluates Subject-Predicate-Object semantic triplets.
-  - *GitHub*: [dair-iitd/CaRB](https://github.com/dair-iitd/CaRB)
-- **LSOIE**: Large-Scale Open Information Extraction corpus derived from QA-SRL.
-  - *GitHub*: [yangtianrui95/LSOIE](https://github.com/yangtianrui95/LSOIE)
+### D. Universal Dependencies & Constituency Trees
+1. **Universal Dependencies EWT & GUM (JSON / CoNLL-U)**:
+   - UD English EWT GitHub: [https://github.com/UniversalDependencies/UD_English-EWT](https://github.com/UniversalDependencies/UD_English-EWT)
+   - UD English GUM GitHub: [https://github.com/UniversalDependencies/UD_English-GUM](https://github.com/UniversalDependencies/UD_English-GUM)
 
 ---
 
-## 3. Document Ingestion & OCR Testing Datasets
-*(Testing PDF, DOCX, TXT, and OCR Image extraction in Textra)*
+## 3. How to Load and Inspect Locally in Python / Pandas
 
-- **DocVQA**: Real scanned PDF documents, memos, and multi-column forms for OCR robustness.
-  - *Hugging Face*: [lmms-lab/DocVQA](https://huggingface.co/datasets/lmms-lab/DocVQA)
-- **CORD (Consolidated Receipt Dataset for OCR)**:
-  - *Hugging Face*: [naver-clova-ix/cord-v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
-- **U.S. Congressional Research Service (CRS) Reports**: Real public-domain defense and intelligence policy PDFs.
-  - *Official Portal*: [CRS Reports Public Directory](https://crsreports.congress.gov/)
+```python
+import pandas as pd
+import json
 
----
+# 1. Load Content Transformation Dataset (CSV)
+df_summary = pd.read_csv("textra/data/csv_json_formats/summarization_and_transformation.csv")
+print(df_summary[["title", "domain", "word_count"]])
 
-## 4. In-Project Ready-to-Test Files
+# 2. Load Named Entity Recognition (NER) Dataset (CSV)
+df_ner = pd.read_csv("textra/data/csv_json_formats/named_entity_recognition.csv")
+print(df_ner[["sentence", "persons", "organizations", "locations"]].head())
 
-You can immediately copy and paste or upload these files to test all 10 annotators and the AI Summarizer in Textra Studio:
-
-- `textra/data/sample_documents/defense_technical_brief.txt` — NTRO-themed intelligence briefing.
-- `textra/data/sample_documents/research_abstract_ai.txt` — NLP & AI academic abstract.
-- `textra/data/sample_documents/policy_summary.md` — Structured policy brief in Markdown format.
-
----
-
-## 5. Downloading More Datasets with 1 Command
-
-Run the included automated downloader script from the project root:
-
-```bash
-# Download all core benchmark splits:
-python textra/data/download_benchmarks.py --all
-
-# Download only specific task splits:
-python textra/data/download_benchmarks.py --ner
-python textra/data/download_benchmarks.py --ud
-python textra/data/download_benchmarks.py --sentiment
+# 3. Load Universal Dependencies & POS (JSON)
+with open("textra/data/csv_json_formats/universal_dependencies_pos.json", "r", encoding="utf-8") as f:
+    ud_data = json.load(f)
+print("First sentence:", ud_data[0]["text"])
+print("First token POS:", ud_data[0]["tokens"][0]["upos"])
 ```

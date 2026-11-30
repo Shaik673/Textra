@@ -1,0 +1,8 @@
+id,sentence,subject,relation,object,temporal_modifier,confidence,location_modifier,purpose_modifier,source_modifier,scope_modifier
+OIE_001,The National Technical Research Organisation deployed advanced artificial intelligence platforms in 2026.,The National Technical Research Organisation,deployed,advanced artificial intelligence platforms,in 2026,0.98,,,,
+OIE_002,Dr. Vikram Sharma leads the Cognitive Systems Directorate at NTRO.,Dr. Vikram Sharma,leads,the Cognitive Systems Directorate,,0.96,at NTRO,,,
+OIE_003,Textra converts unstructured multi-source intelligence reports into structured actionable summaries.,Textra,converts,unstructured multi-source intelligence reports into structured actionable summaries,,0.95,,,,
+OIE_004,Surveillance analysts observed a sixty percent reduction in document triage turnaround latency.,Surveillance analysts,observed,a sixty percent reduction in document triage turnaround latency,,0.94,,,,
+OIE_005,Universal dependency trees anchor generative summaries to prevent hallucinated entity relations.,Universal dependency trees,anchor,generative summaries,,0.97,,to prevent hallucinated entity relations,,
+OIE_006,The neural pipeline extracts syntactic head words and dependency arcs from radar telemetry transcripts.,The neural pipeline,extracts,syntactic head words and dependency arcs,,0.93,,,from radar telemetry transcripts,
+OIE_007,Indian defense modernization initiatives prioritize automated content transformation across intelligence bureaus.,Indian defense modernization initiatives,prioritize,automated content transformation,,0.95,,,,across intelligence bureaus
