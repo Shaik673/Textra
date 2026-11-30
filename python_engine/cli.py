@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""
-Textra Python NLP Engine CLI
-Run Stanford NLP pipeline directly from command line or piping input.
-
-Usage:
-  python -m python_engine.cli "Stanford University was founded in California."
-  echo "Chris Manning is an NLP pioneer." | python -m python_engine.cli
-"""
 
 import sys
 import os
